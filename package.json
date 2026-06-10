@@ -1,0 +1,27 @@
+{
+  "name": "websocket",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dileep2malviya/websocket.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dileep2malviya/websocket/issues"
+  },
+  "homepage": "https://github.com/dileep2malviya/websocket#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ioredis": "^5.11.1",
+    "ws": "^8.21.0"
+  }
+}

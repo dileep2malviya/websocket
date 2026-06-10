@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello Web socket server</h1>
+    <p id="message"></p>
+    <input type="text" id="message-input" placeholder="Type a message">
+    <button id="send-button">Send</button>
+    <ul id="messages-list">
+
+    </ul>
+    <script>
+        const sendButton = document.getElementById('send-button');
+        const messageInput = document.getElementById('message-input');
+        const messageList = document.getElementById('messages-list');
+
+
+
+        const { port } = window.location;
+        const socketConnection = new WebSocket(`ws://localhost:${port}`);
+        socketConnection.onopen = () => {
+            sendButton.addEventListener('click', () => {
+                const message = messageInput.value;
+                socketConnection.send(JSON.stringify({ message: message }));
+                messageInput.value = '';
+            })
+            socketConnection.onmessage = (event) => {
+                console.log('Message received from server:', JSON.parse(event.data));
+                const messageContent = JSON.parse(event.data).message;
+                console.log('Message content:', messageContent);
+                const listItem = document.createElement('li');
+                listItem.innerText = messageContent.message;
+                messageList.appendChild(listItem);
+            }
+        };
+    </script>
+</body>
+</html>
